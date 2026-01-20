@@ -12,6 +12,9 @@ import AddChurchForm from '@/components/AddChurchForm';
 import StickyVideoWidget from '@/components/StickyVideoWidget';
 import FilterPanel, { type FilterState } from '@/components/FilterPanel';
 import FavoritesSection from '@/components/FavoritesSection';
+import { Switch } from '@/components/ui/switch';
+import { Label } from '@/components/ui/label';
+import { Map } from 'lucide-react';
 
 const MapSection = lazy(() => import('@/components/MapSection'));
 
@@ -49,6 +52,7 @@ function DirectoryContent() {
   const { favorites, isFavorite } = useFavorites();
   const [selectedChurch, setSelectedChurch] = useState<Church | null>(null);
   const [filters, setFilters] = useState<FilterState>(initialFilters);
+  const [showMap, setShowMap] = useState(true);
 
   // Get available filter options
   const filterOptions = useMemo(() => getUniqueValues(sampleChurches), []);
@@ -152,11 +156,32 @@ function DirectoryContent() {
         </div>
       </section>
 
-      <section className="py-6 md:py-8 lg:py-12">
+      {/* Map Section with Toggle */}
+      <section className="py-4 md:py-6">
         <div className="container mx-auto px-3 sm:px-4">
-          <Suspense fallback={<div className="w-full h-[200px] sm:h-[300px] md:h-[400px] bg-muted rounded-xl animate-pulse" />}>
-            <MapSection churches={filteredAndSortedChurches} onMarkerClick={setSelectedChurch} />
-          </Suspense>
+          {/* Map Toggle */}
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <Map className="h-4 w-4 text-muted-foreground" />
+            <Label htmlFor="map-toggle" className="text-sm font-medium cursor-pointer">
+              {showMap ? 'Hide Map' : 'Show Map'}
+            </Label>
+            <Switch
+              id="map-toggle"
+              checked={showMap}
+              onCheckedChange={setShowMap}
+            />
+          </div>
+          
+          {/* Map Container with transition */}
+          <div
+            className={`overflow-hidden transition-all duration-300 ease-in-out ${
+              showMap ? 'max-h-[300px] opacity-100' : 'max-h-0 opacity-0'
+            }`}
+          >
+            <Suspense fallback={<div className="w-full h-[180px] md:h-[250px] bg-muted rounded-xl animate-pulse" />}>
+              <MapSection churches={filteredAndSortedChurches} onMarkerClick={setSelectedChurch} />
+            </Suspense>
+          </div>
         </div>
       </section>
 
