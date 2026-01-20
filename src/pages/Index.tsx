@@ -175,10 +175,7 @@ function DirectoryContent() {
                   : ''}
               </p>
             </div>
-            <div className="flex items-center gap-2 sm:gap-3">
-              <FavoritesSection onChurchClick={setSelectedChurch} />
-              <AddChurchForm />
-            </div>
+            <FavoritesSection onChurchClick={setSelectedChurch} />
           </div>
 
           {filteredAndSortedChurches.length === 0 ? (
@@ -198,6 +195,11 @@ function DirectoryContent() {
               ))}
             </div>
           )}
+
+          {/* Add/Claim Church - Bottom of cards section */}
+          <div className="mt-8 md:mt-12 flex justify-center">
+            <AddChurchForm />
+          </div>
         </div>
       </section>
 

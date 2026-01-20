@@ -41,8 +41,8 @@ export default function VideoBadge({ videos, className, size = 'md' }: VideoBadg
   return (
     <div 
       className={cn(
-        "flex items-center gap-1 rounded-full bg-foreground/10 backdrop-blur-sm",
-        isSmall ? "px-1.5 py-0.5" : "px-2 py-1 gap-1.5",
+        "flex items-center gap-0.5 rounded-full bg-foreground/10 backdrop-blur-sm",
+        isSmall ? "px-1 py-0.5" : "px-1.5 py-0.5",
         className
       )}
       aria-label={`${videoCount} video${videoCount > 1 ? 's' : ''} available`}
@@ -50,13 +50,10 @@ export default function VideoBadge({ videos, className, size = 'md' }: VideoBadg
       <Play 
         className={cn(
           "text-foreground fill-foreground",
-          isSmall ? "h-2.5 w-2.5" : "h-3 w-3"
+          isSmall ? "h-2 w-2" : "h-2.5 w-2.5"
         )} 
         aria-hidden="true" 
       />
-      <span className={cn("font-medium text-foreground", isSmall ? "text-[10px]" : "text-xs")}>
-        {videoCount}
-      </span>
       <div className="flex -space-x-0.5">
         {platforms.slice(0, 3).map((platform) => {
           const Icon = platformIcons[platform];
@@ -65,11 +62,11 @@ export default function VideoBadge({ videos, className, size = 'md' }: VideoBadg
               key={platform}
               className={cn(
                 "rounded-full flex items-center justify-center",
-                isSmall ? "h-3 w-3" : "h-4 w-4",
+                isSmall ? "h-2.5 w-2.5" : "h-3.5 w-3.5",
                 platformColors[platform]
               )}
             >
-              <Icon className={cn("text-white", isSmall ? "h-2 w-2" : "h-2.5 w-2.5")} />
+              <Icon className={cn("text-white", isSmall ? "h-1.5 w-1.5" : "h-2 w-2")} />
             </div>
           );
         })}
